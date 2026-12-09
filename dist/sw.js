@@ -1,10 +1,13 @@
-const CACHE = 'restofood-v1';
+const CACHE = 'restofood-v2';
+const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(['/', '/index.html']))
+      .then((cache) =>
+        Promise.all(SHELL.map((url) => cache.add(url).catch(() => null)))
+      )
       .then(() => self.skipWaiting())
   );
 });
@@ -24,20 +27,34 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname === '/sw.js') return;
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/uploads/')) return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((cache) => cache.put('/index.html', copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match('/index.html'))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(request).then((hit) => {
       if (hit) return hit;
-      return fetch(request)
-        .then((res) => {
-          if (res.ok && (url.pathname.startsWith('/assets/') || url.pathname === '/' || url.pathname === '/index.html')) {
-            const copy = res.clone();
-            caches.open(CACHE).then((cache) => cache.put(request, copy));
-          }
-          return res;
-        })
-        .catch(() => (request.mode === 'navigate' ? caches.match('/index.html') : Promise.reject(new Error('hors ligne'))));
+      return fetch(request).then((res) => {
+        if (res.ok && (url.pathname.startsWith('/assets/') || url.pathname === '/manifest.webmanifest')) {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy));
+        }
+        return res;
+      });
     })
   );
 });
