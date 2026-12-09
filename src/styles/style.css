@@ -33,7 +33,7 @@
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --font-body: "Manrope", -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  --header-h: 80px;
+  --header-h: calc(80px + env(safe-area-inset-top, 0px));
   --hdr-line: rgba(255, 255, 255, 0.28);
 }
 
@@ -208,12 +208,13 @@ button { font: inherit; color: inherit; }
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 80;
+  padding-top: env(safe-area-inset-top, 0px);
   color: var(--cream);
   transition: background 0.35s, box-shadow 0.35s, color 0.35s,
     backdrop-filter 0.35s;
 }
 .header-inner {
-  height: var(--header-h);
+  height: 80px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2381,8 +2382,26 @@ body.menu-open .site-header .header-cta { background: var(--accent); color: #FFF
 
 @media (max-width: 980px) {
   .main-nav { display: none; }
-  .header-cta { display: none; }
   .burger-btn { display: flex; }
+
+  .header-inner { gap: 14px; }
+  .header-actions { gap: 8px; }
+  .header-login,
+  .icon-btn,
+  .burger-btn {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    justify-content: center;
+  }
+  .header-login span { display: none; }
+  .header-cta {
+    display: inline-flex;
+    padding: 10px 16px;
+    font-size: 14.5px;
+    white-space: nowrap;
+  }
+  .cart-count { min-width: 20px; height: 20px; font-size: 11px; }
 
   .hero { padding: calc(var(--header-h) + 56px) 0 96px; }
   .hero-inner { grid-template-columns: 1fr; gap: 64px; }
@@ -2419,6 +2438,9 @@ body.menu-open .site-header .header-cta { background: var(--accent); color: #FFF
     overflow-x: auto;
     padding-bottom: 6px;
     scrollbar-width: none;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
   }
   .filters::-webkit-scrollbar { display: none; }
   .filter-btn { flex: none; }
@@ -2467,6 +2489,27 @@ body.menu-open .site-header .header-cta { background: var(--accent); color: #FFF
   .reviews-track.centered { flex-wrap: wrap; justify-content: center; }
   .reviews-track.centered .reviews-set { flex-wrap: wrap; justify-content: center; padding-right: 0; }
   .reviews-track.centered .reviews-set[aria-hidden="true"] { display: none; }
+}
+
+@media (max-width: 560px) {
+  .header-inner { gap: 10px; }
+  .header-actions { gap: 8px; }
+  .brand-name { display: none; }
+  .brand-mark { width: 42px; height: 42px; border-radius: 14px; }
+  .header-login,
+  .icon-btn,
+  .burger-btn { width: 40px; height: 40px; }
+  .header-cta { padding: 9px 13px; font-size: 13.5px; }
+  .cart-count { min-width: 19px; height: 19px; font-size: 10.5px; }
+}
+
+@media (max-width: 380px) {
+  .header-inner { gap: 8px; }
+  .header-actions { gap: 6px; }
+  .header-login,
+  .icon-btn,
+  .burger-btn { width: 38px; height: 38px; }
+  .header-cta { padding: 8px 11px; font-size: 13px; }
 }
 
 @media (hover: none) {
