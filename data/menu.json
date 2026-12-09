@@ -1,0 +1,402 @@
+[
+  {
+    "id": "smash",
+    "name": "Le Smash Signature",
+    "cat": "street",
+    "price": 9000,
+    "img": "1550547660-d9450f859349",
+    "desc": "Deux steaks smashés, cheddar affiné, oignons confits, sauce signature, pain brioché toasté au beurre.",
+    "ingredients": [
+      "Bœuf français",
+      "Cheddar affiné",
+      "Oignons confits",
+      "Sauce signature",
+      "Pain brioché"
+    ],
+    "rating": 4.9,
+    "reviews": 412,
+    "time": 15,
+    "badge": {
+      "label": "Best-seller",
+      "type": "best"
+    }
+  },
+  {
+    "id": "truffe",
+    "name": "L'Original Truffé",
+    "cat": "street",
+    "price": 9500,
+    "img": "1568901346375-23c9450c58cd",
+    "desc": "Steak 180 g, crème de truffe, champignons poêlés, roquette, copeaux de parmesan.",
+    "ingredients": [
+      "Steak 180 g",
+      "Crème de truffe",
+      "Champignons poêlés",
+      "Roquette",
+      "Parmesan"
+    ],
+    "rating": 4.8,
+    "reviews": 287,
+    "time": 18,
+    "badge": {
+      "label": "Signature",
+      "type": "signature"
+    }
+  },
+  {
+    "id": "frites",
+    "name": "Frites croustillantes",
+    "cat": "street",
+    "price": 3000,
+    "img": "1573080496219-bb080dd4f877",
+    "desc": "Pommes de terre fraîches, double cuisson, fleur de sel et mayonnaise maison.",
+    "ingredients": [
+      "Pommes de terre fraîches",
+      "Fleur de sel",
+      "Mayonnaise maison"
+    ],
+    "rating": 4.7,
+    "reviews": 198,
+    "time": 10,
+    "badge": {
+      "label": "Végé",
+      "type": "veg"
+    }
+  },
+  {
+    "id": "tacos",
+    "name": "Tacos Bœuf Épicé",
+    "cat": "street",
+    "price": 8000,
+    "img": "1551504734-5ee1c4a1479b",
+    "desc": "Tortillas de maïs, bœuf mariné, pico de gallo, avocat, coriandre, sauce chipotle.",
+    "ingredients": [
+      "Bœuf mariné",
+      "Tortillas de maïs",
+      "Pico de gallo",
+      "Avocat",
+      "Sauce chipotle"
+    ],
+    "rating": 4.7,
+    "reviews": 240,
+    "time": 15,
+    "badge": {
+      "label": "Nouveau",
+      "type": "new"
+    }
+  },
+  {
+    "id": "wings",
+    "name": "Ailes Buffalo",
+    "cat": "street",
+    "price": 6500,
+    "img": "1608039755401-742074f0548d",
+    "desc": "Ailes de poulet croustillantes, glaçage buffalo, sauce bleu et céleri croquant.",
+    "ingredients": [
+      "Ailes de poulet",
+      "Sauce buffalo",
+      "Sauce bleu",
+      "Céleri croquant"
+    ],
+    "rating": 4.8,
+    "reviews": 322,
+    "time": 15
+  },
+  {
+    "id": "wrap",
+    "name": "Wrap César Poulet",
+    "cat": "street",
+    "price": 7000,
+    "img": "1626700051175-6818013e1d4f",
+    "desc": "Poulet grillé, romaine, parmesan, croûtons, sauce César maison, tortilla complète.",
+    "ingredients": [
+      "Poulet grillé",
+      "Romaine",
+      "Parmesan",
+      "Croûtons",
+      "Sauce César"
+    ],
+    "rating": 4.6,
+    "reviews": 156,
+    "time": 12
+  },
+  {
+    "id": "margherita",
+    "name": "Margherita Reine",
+    "cat": "pizza",
+    "price": 8000,
+    "img": "1513104890138-7c749659a591",
+    "desc": "Tomate San Marzano, fior di latte, basilic frais, huile d’olive extra vierge.",
+    "ingredients": [
+      "Tomate San Marzano",
+      "Fior di latte",
+      "Basilic frais",
+      "Huile d’olive"
+    ],
+    "rating": 4.8,
+    "reviews": 301,
+    "time": 18,
+    "badge": {
+      "label": "Végé",
+      "type": "veg"
+    }
+  },
+  {
+    "id": "chef",
+    "name": "La Pizza du Chef",
+    "cat": "pizza",
+    "price": 10000,
+    "img": "1565299624946-b28f40a0ae38",
+    "desc": "Crème fraîche, champignons de Paris, jambon cru, mozzarella, roquette.",
+    "ingredients": [
+      "Crème fraîche",
+      "Champignons de Paris",
+      "Jambon cru",
+      "Mozzarella",
+      "Roquette"
+    ],
+    "rating": 4.9,
+    "reviews": 276,
+    "time": 20,
+    "badge": {
+      "label": "Populaire",
+      "type": "best"
+    }
+  },
+  {
+    "id": "california",
+    "name": "California Saumon",
+    "cat": "sushi",
+    "price": 11000,
+    "img": "1579871494447-9811cf80d66c",
+    "desc": "Saumon frais, avocat, concombre, sésame torréfié, riz vinaigré maison — 8 pièces.",
+    "ingredients": [
+      "Saumon frais",
+      "Avocat",
+      "Concombre",
+      "Sésame torréfié",
+      "Riz vinaigré"
+    ],
+    "rating": 4.9,
+    "reviews": 388,
+    "time": 20
+  },
+  {
+    "id": "penne",
+    "name": "Penne Arrabbiata",
+    "cat": "pasta",
+    "price": 9000,
+    "img": "1621996346565-e3dbc646d9a9",
+    "desc": "Penne al dente, tomates rôties, ail, piment, basilic, pecorino.",
+    "ingredients": [
+      "Penne",
+      "Tomates rôties",
+      "Ail",
+      "Piment",
+      "Pecorino"
+    ],
+    "rating": 4.7,
+    "reviews": 187,
+    "time": 16,
+    "badge": {
+      "label": "Végé",
+      "type": "veg"
+    }
+  },
+  {
+    "id": "ramen",
+    "name": "Ramen Miso Crevettes",
+    "cat": "pasta",
+    "price": 10500,
+    "img": "1569718212165-3a8278d5f624",
+    "desc": "Bouillon miso mijoté 12 h, nouilles fraîches, crevettes snackées, œuf mollet, algues.",
+    "ingredients": [
+      "Bouillon miso 12 h",
+      "Nouilles fraîches",
+      "Crevettes",
+      "Œuf mollet",
+      "Algues"
+    ],
+    "rating": 4.9,
+    "reviews": 245,
+    "time": 18,
+    "badge": {
+      "label": "Nouveau",
+      "type": "new"
+    }
+  },
+  {
+    "id": "wok",
+    "name": "Nouilles du Wok",
+    "cat": "pasta",
+    "price": 8500,
+    "img": "1585032226651-759b368d7246",
+    "desc": "Nouilles sautées au wok, légumes croquants, sésame, sauce soja-gingembre.",
+    "ingredients": [
+      "Nouilles",
+      "Légumes croquants",
+      "Sésame",
+      "Sauce soja-gingembre"
+    ],
+    "rating": 4.6,
+    "reviews": 132,
+    "time": 14
+  },
+  {
+    "id": "salade",
+    "name": "Salade du Marché",
+    "cat": "bowls",
+    "price": 7500,
+    "img": "1512621776951-a57141f2eefd",
+    "desc": "Mesclun, avocat, tomates cerises, pois chiches, feta, vinaigrette citron-miel.",
+    "ingredients": [
+      "Mesclun",
+      "Avocat",
+      "Tomates cerises",
+      "Pois chiches",
+      "Feta"
+    ],
+    "rating": 4.7,
+    "reviews": 164,
+    "time": 10,
+    "badge": {
+      "label": "Végé",
+      "type": "veg"
+    }
+  },
+  {
+    "id": "poke",
+    "name": "Poke Bowl Saumon",
+    "cat": "bowls",
+    "price": 9500,
+    "img": "1546069901-ba9599a7e63c",
+    "desc": "Riz vinaigré, saumon frais, concombre, edamame, mangue, avocat, sésame.",
+    "ingredients": [
+      "Riz vinaigré",
+      "Saumon frais",
+      "Concombre",
+      "Edamame",
+      "Mangue"
+    ],
+    "rating": 4.8,
+    "reviews": 289,
+    "time": 12
+  },
+  {
+    "id": "ribs",
+    "name": "Côtes levées BBQ",
+    "cat": "grill",
+    "price": 12500,
+    "img": "1544025162-d76694265947",
+    "desc": "Côtes de porc fumées 6 h, glaçage BBQ maison, coleslaw et pickles.",
+    "ingredients": [
+      "Côtes de porc fumées",
+      "Glaçage BBQ",
+      "Coleslaw",
+      "Pickles"
+    ],
+    "rating": 4.8,
+    "reviews": 176,
+    "time": 25
+  },
+  {
+    "id": "salmon",
+    "name": "Saumon Grillé",
+    "cat": "grill",
+    "price": 11500,
+    "img": "1467003909585-2f8a72700288",
+    "desc": "Pavé de saumon grillé, beurre citronné, légumes de saison rôtis.",
+    "ingredients": [
+      "Saumon",
+      "Beurre citronné",
+      "Légumes de saison"
+    ],
+    "rating": 4.9,
+    "reviews": 208,
+    "time": 22
+  },
+  {
+    "id": "pancakes",
+    "name": "Pancakes Érable",
+    "cat": "dessert",
+    "price": 5500,
+    "img": "1567620905732-2d1ec7ab7445",
+    "desc": "Pile de pancakes moelleux, sirop d’érable, noisettes torréfiées, chantilly.",
+    "ingredients": [
+      "Pancakes moelleux",
+      "Sirop d’érable",
+      "Noisettes torréfiées",
+      "Chantilly"
+    ],
+    "rating": 4.8,
+    "reviews": 356,
+    "time": 10
+  },
+  {
+    "id": "fondant",
+    "name": "Layer Cake Chocolat",
+    "cat": "dessert",
+    "price": 5000,
+    "img": "1578985545062-69928b1d9587",
+    "desc": "Gâteau au chocolat en couches, ganache noire intense, éclats de noisettes.",
+    "ingredients": [
+      "Chocolat noir 70 %",
+      "Ganache",
+      "Noisettes",
+      "Beurre"
+    ],
+    "rating": 4.9,
+    "reviews": 412,
+    "time": 8
+  },
+  {
+    "id": "spritz",
+    "name": "Spritz Maison",
+    "cat": "drinks",
+    "price": 6000,
+    "img": "1544145945-f90425340c7e",
+    "desc": "Apérol, prosecco, eau pétillante, orange fraîche. Version sans alcool disponible.",
+    "ingredients": [
+      "Apérol",
+      "Prosecco",
+      "Eau pétillante",
+      "Orange fraîche"
+    ],
+    "rating": 4.7,
+    "reviews": 98,
+    "time": 5
+  },
+  {
+    "id": "oldfashioned",
+    "name": "Old Fashioned",
+    "cat": "drinks",
+    "price": 7000,
+    "img": "1556679343-c7306c1976bc",
+    "desc": "Bourbon, sirop de sucre, bitters, zeste d’orange. À consommer avec modération.",
+    "ingredients": [
+      "Bourbon",
+      "Sirop de sucre",
+      "Bitters",
+      "Zeste d’orange"
+    ],
+    "rating": 4.8,
+    "reviews": 76,
+    "time": 5
+  },
+  {
+    "id": "chaumon-au-frite",
+    "name": "Chaumon au frite",
+    "cat": "grill",
+    "price": 5000,
+    "img": "/uploads/a047d910-dc0a-4975-81ed-8823062ad168.jpg",
+    "desc": "Plat croutillant et petillante",
+    "ingredients": [],
+    "rating": 4.8,
+    "reviews": 0,
+    "time": 15,
+    "badge": {
+      "label": "Best-seller",
+      "type": "signature"
+    }
+  }
+]

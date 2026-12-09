@@ -1,0 +1,23 @@
+[
+  {
+    "id": "RV-10241",
+    "name": "Camille R.",
+    "message": "Le smash burger est une tuerie. Livré chaud en 25 minutes, les frites encore croustillantes. Je ne commande plus ailleurs.",
+    "rating": 5,
+    "at": "2026-11-12T19:20:00.000Z"
+  },
+  {
+    "id": "RV-10357",
+    "name": "Mehdi B.",
+    "message": "La pizza du chef est parfaite, pâte fine et produits qui se sentent. C'est devenu notre rituel du vendredi soir.",
+    "rating": 5,
+    "at": "2026-11-28T20:05:00.000Z"
+  },
+  {
+    "id": "RV-10462",
+    "name": "Léa M.",
+    "message": "Le poke bowl est frais, généreux, et la livraison toujours à l'heure. Rien à redire, à part qu'il en faudrait des plus grands.",
+    "rating": 5,
+    "at": "2026-12-03T12:40:00.000Z"
+  }
+]
