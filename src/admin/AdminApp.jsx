@@ -69,6 +69,8 @@ export default function AdminApp() {
   const toastRef = useRef(null);
   const toastTimer = useRef(null);
   const passRef = useRef(null);
+  const knownIds = useRef(new Set());
+  const loadingRef = useRef(false);
 
   const toast = (message) => {
     const el = toastRef.current;
@@ -117,8 +119,16 @@ export default function AdminApp() {
   };
 
   const loadOrders = async (silent = false, auth = token) => {
+    if (loadingRef.current) return;
+    loadingRef.current = true;
     try {
       const { orders: list } = await api('/api/orders', { auth });
+      if (silent && knownIds.current.size) {
+        const fresh = list.filter((o) => !knownIds.current.has(o.id));
+        if (fresh.length === 1) toast(`Nouvelle commande ${fresh[0].id} reçue.`);
+        else if (fresh.length > 1) toast(`${fresh.length} nouvelles commandes reçues.`);
+      }
+      knownIds.current = new Set(list.map((o) => o.id));
       setOrders(list);
       if (!silent) setLoginError('');
       setLastSync(
@@ -127,6 +137,8 @@ export default function AdminApp() {
     } catch (ex) {
       if (ex.status === 401) return logout('Session expirée. Reconnectez-vous.');
       if (!silent) toast('Impossible de charger les commandes.');
+    } finally {
+      loadingRef.current = false;
     }
   };
 
@@ -141,12 +153,17 @@ export default function AdminApp() {
 
   useEffect(() => {
     if (view !== 'dash') return;
-    const timer = setInterval(() => {
-      if (document.visibilityState === 'visible' && !busy.size) {
-        loadOrders(true);
-      }
-    }, 10_000);
-    return () => clearInterval(timer);
+    const tick = () => {
+      if (document.visibilityState === 'visible' && !busy.size) loadOrders(true);
+    };
+    const timer = setInterval(tick, 4000);
+    document.addEventListener('visibilitychange', tick);
+    window.addEventListener('focus', tick);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', tick);
+      window.removeEventListener('focus', tick);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view, busy]);
   const submitLogin = async (e) => {
