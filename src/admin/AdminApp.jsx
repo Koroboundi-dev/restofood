@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import MenuManager from './MenuManager.jsx';
 import ReviewsManager from './ReviewsManager.jsx';
+import StatsPanel from './StatsPanel.jsx';
 
 const TOKEN_KEY = 'restofood_admin_token';
 const fmt = (n) => `${Math.round(n).toLocaleString('fr-FR')} FCFA`;
@@ -424,6 +425,9 @@ export default function AdminApp() {
             <button type="button" className={section === 'orders' ? 'active' : ''} onClick={() => setSection('orders')}>
               Commandes <span className="dash-nav-count">{orders.length}</span>
             </button>
+            <button type="button" className={section === 'stats' ? 'active' : ''} onClick={() => setSection('stats')}>
+              Statistiques
+            </button>
             <button type="button" className={section === 'menu' ? 'active' : ''} onClick={() => setSection('menu')}>
               Menu &amp; images
             </button>
@@ -436,6 +440,8 @@ export default function AdminApp() {
             <MenuManager api={api} toast={toast} />
           ) : section === 'reviews' ? (
             <ReviewsManager api={api} toast={toast} />
+          ) : section === 'stats' ? (
+            <StatsPanel orders={orders} lastSync={lastSync} />
           ) : (
             <>
               <div className="dash-title-row">
