@@ -14,6 +14,7 @@ const menuFile = join(dataDir, 'menu.json');
 const reviewsFile = join(dataDir, 'reviews.json');
 const port = Number(process.env.PORT) || 5600;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'resto2026';
+const LIVREUR_CODE = process.env.LIVREUR_CODE || 'resto_livreur2026';
 const TOKEN_TTL = 12 * 60 * 60 * 1000;
 const STATUSES = ['new', 'prep', 'ready', 'delivered', 'done', 'cancelled'];
 const DELIVERY_FEE = 2000;
@@ -95,15 +96,22 @@ function readBody(req, limit = 1_000_000) {
   });
 }
 
-function authorized(req) {
+function getToken(req) {
   const m = String(req.headers.authorization || '').match(/^Bearer (.+)$/);
-  if (!m) return false;
-  const exp = tokens.get(m[1]);
-  if (!exp) return false;
-  if (exp < Date.now()) {
+  if (!m) return null;
+  const rec = tokens.get(m[1]);
+  if (!rec) return null;
+  if (rec.exp < Date.now()) {
     tokens.delete(m[1]);
-    return false;
+    return null;
   }
+  return rec;
+}
+
+function authorized(req, role) {
+  const rec = getToken(req);
+  if (!rec) return false;
+  if (role && rec.role !== role) return false;
   return true;
 }
 
@@ -165,13 +173,15 @@ async function handleApi(req, res, pathname) {
     } catch {
       return json(res, 400, { error: 'Requête invalide.' });
     }
-    if (str(body.password, 200) !== ADMIN_PASSWORD) {
+    const pass = str(body.password, 200);
+    const role = pass === ADMIN_PASSWORD ? 'admin' : pass === LIVREUR_CODE ? 'livreur' : null;
+    if (!role) {
       await new Promise((r) => setTimeout(r, 350));
-      return json(res, 401, { error: 'Mot de passe incorrect.' });
+      return json(res, 401, { error: 'Code incorrect.' });
     }
     const token = randomUUID();
-    tokens.set(token, Date.now() + TOKEN_TTL);
-    return json(res, 200, { token });
+    tokens.set(token, { exp: Date.now() + TOKEN_TTL, role });
+    return json(res, 200, { token, role });
   }
 
   /* ---------- Commandes ---------- */
@@ -234,6 +244,7 @@ async function handleApi(req, res, pathname) {
       id: newOrderId(list),
       createdAt: now,
       status: 'new',
+      delivered: false,
       customer,
       items,
       promo,
@@ -247,15 +258,17 @@ async function handleApi(req, res, pathname) {
   }
 
   if (pathname === '/api/orders' && req.method === 'GET') {
-    if (!authorized(req)) return json(res, 401, { error: 'Non autorisé.' });
-    const list = (await readOrders()).sort(
-      (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
-    );
+    const rec = getToken(req);
+    if (!rec) return json(res, 401, { error: 'Non autorisé.' });
+    let list = await readOrders();
+    if (rec.role === 'livreur') list = list.filter((o) => o.status === 'done');
+    list.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
     return json(res, 200, { orders: list });
   }
 
   if (pathname.startsWith('/api/orders/') && req.method === 'PATCH') {
-    if (!authorized(req)) return json(res, 401, { error: 'Non autorisé.' });
+    const rec = getToken(req);
+    if (!rec) return json(res, 401, { error: 'Non autorisé.' });
     const id = decodeURIComponent(pathname.slice('/api/orders/'.length));
     let body;
     try {
@@ -263,18 +276,41 @@ async function handleApi(req, res, pathname) {
     } catch {
       return json(res, 400, { error: 'Requête invalide.' });
     }
-    const status = str(body.status, 20);
-    if (!STATUSES.includes(status)) return json(res, 400, { error: 'Statut inconnu.' });
 
     const list = await readOrders();
     const order = list.find((o) => o.id === id);
     if (!order) return json(res, 404, { error: 'Commande introuvable.' });
-    if (order.status !== status) {
-      order.status = status;
-      order.history = Array.isArray(order.history) ? order.history : [];
-      order.history.push({ status, at: new Date().toISOString() });
-      await writeOrders(list);
+
+    let changed = false;
+
+    if (Object.prototype.hasOwnProperty.call(body, 'status')) {
+      if (rec.role !== 'admin') return json(res, 403, { error: 'Non autorisé.' });
+      const status = str(body.status, 20);
+      if (!STATUSES.includes(status)) return json(res, 400, { error: 'Statut inconnu.' });
+      if (order.status !== status) {
+        order.status = status;
+        order.history = Array.isArray(order.history) ? order.history : [];
+        order.history.push({ status, at: new Date().toISOString() });
+        changed = true;
+      }
     }
+
+    if (Object.prototype.hasOwnProperty.call(body, 'delivered')) {
+      if (rec.role !== 'admin' && rec.role !== 'livreur') {
+        return json(res, 403, { error: 'Non autorisé.' });
+      }
+      if (order.status !== 'done') {
+        return json(res, 400, { error: 'Commande non clôturée.' });
+      }
+      const delivered = Boolean(body.delivered);
+      if (Boolean(order.delivered) !== delivered) {
+        order.delivered = delivered;
+        order.deliveredAt = delivered ? new Date().toISOString() : null;
+        changed = true;
+      }
+    }
+
+    if (changed) await writeOrders(list);
     return json(res, 200, { order });
   }
 
@@ -284,7 +320,7 @@ async function handleApi(req, res, pathname) {
   }
 
   if (pathname === '/api/menu' && req.method === 'POST') {
-    if (!authorized(req)) return json(res, 401, { error: 'Non autorisé.' });
+    if (!authorized(req, 'admin')) return json(res, 401, { error: 'Non autorisé.' });
     let body;
     try {
       body = await readBody(req, 200_000);
@@ -303,7 +339,7 @@ async function handleApi(req, res, pathname) {
   }
 
   if (pathname.startsWith('/api/menu/')) {
-    if (!authorized(req)) return json(res, 401, { error: 'Non autorisé.' });
+    if (!authorized(req, 'admin')) return json(res, 401, { error: 'Non autorisé.' });
     const id = decodeURIComponent(pathname.slice('/api/menu/'.length));
     const list = await readMenu();
     const index = list.findIndex((d) => d.id === id);
@@ -367,7 +403,7 @@ async function handleApi(req, res, pathname) {
   }
 
   if (pathname.startsWith('/api/reviews/') && req.method === 'DELETE') {
-    if (!authorized(req)) return json(res, 401, { error: 'Non autorisé.' });
+    if (!authorized(req, 'admin')) return json(res, 401, { error: 'Non autorisé.' });
     const id = decodeURIComponent(pathname.slice('/api/reviews/'.length));
     const list = await readReviews();
     const next = list.filter((r) => r.id !== id);
@@ -378,7 +414,7 @@ async function handleApi(req, res, pathname) {
 
   /* ---------- Image (upload) ---------- */
   if (pathname === '/api/upload' && req.method === 'POST') {
-    if (!authorized(req)) return json(res, 401, { error: 'Non autorisé.' });
+    if (!authorized(req, 'admin')) return json(res, 401, { error: 'Non autorisé.' });
     let body;
     try {
       body = await readBody(req, 6_000_000);
@@ -412,6 +448,12 @@ const server = createServer(async (req, res) => {
 
     if (pathname === '/admin' || pathname === '/admin/') {
       res.writeHead(302, { Location: '/admin.html' });
+      res.end();
+      return;
+    }
+
+    if (pathname === '/livreur' || pathname === '/livreur/') {
+      res.writeHead(302, { Location: '/livreur.html' });
       res.end();
       return;
     }

@@ -153,11 +153,16 @@ export default function AdminApp() {
     setLoginError('');
     setLoggingIn(true);
     try {
-      const { token: fresh } = await api('/api/login', {
+      const { token: fresh, role } = await api('/api/login', {
         method: 'POST',
         body: { password },
         auth: '',
       });
+      if (role === 'livreur') {
+        sessionStorage.setItem('restofood_livreur_token', fresh);
+        window.location.assign('/livreur.html');
+        return;
+      }
       setToken(fresh);
       sessionStorage.setItem(TOKEN_KEY, fresh);
       setPassword('');
@@ -265,10 +270,17 @@ export default function AdminApp() {
     if (o.status === 'done' || o.status === 'cancelled') {
       const last = (o.history || []).at(-1);
       const when = last ? new Date(last.at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) : '';
+      const deliveredTime = o.deliveredAt
+        ? new Date(o.deliveredAt).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+        : '';
       return (
         <div className="oc-actions">
-          <p className={`act-note ${o.status === 'cancelled' ? 'muted' : ''}`}>
-            {o.status === 'done' ? `Commande clôturée · ${when}` : `Commande annulée · ${when}`}
+          <p className={`act-note ${o.status === 'cancelled' ? 'muted' : ''}${o.delivered ? ' ok' : ''}`}>
+            {o.status === 'done'
+              ? o.delivered
+                ? `Commande livrée · ${deliveredTime}`
+                : 'Commande clôturée · en attente de livraison'
+              : `Commande annulée · ${when}`}
           </p>
         </div>
       );
@@ -384,6 +396,10 @@ export default function AdminApp() {
             </div>
             <p className="login-error" id="loginError" role="alert" hidden={!loginError}>{loginError}</p>
           </form>
+
+          <p className="login-hint">
+            Livreur ? Saisissez votre code d’accès pour ouvrir la page de livraison.
+          </p>
 
           <a className="back-link" href="/">← Retour au site</a>
         </div>

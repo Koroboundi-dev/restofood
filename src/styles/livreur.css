@@ -1,0 +1,214 @@
+/* =========================================================
+   Restofood — Espace livreur
+   ========================================================= */
+
+.lv-login .login-card h1 { font-size: 32px; }
+
+.lv-dash {
+  min-height: 100vh;
+  padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
+}
+
+.lv-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 18px 12px;
+  background: #1D1310;
+  color: var(--cream);
+}
+.lv-header .brand-mark { width: 38px; height: 38px; border-radius: 12px; }
+.lv-header .brand-name { color: var(--cream); font-size: 21px; }
+.lv-header .brand-tag { font-size: 11px; padding: 4px 10px; }
+
+.lv-logout {
+  flex: none;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 243, 231, 0.32);
+  background: transparent;
+  color: var(--cream);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lv-logout:hover { background: rgba(250, 243, 231, 0.12); }
+
+.lv-main {
+  width: min(760px, 94vw);
+  margin: 22px auto 0;
+}
+
+.lv-title-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.lv-title-row h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 6vw, 34px);
+  color: var(--espresso);
+  letter-spacing: -0.01em;
+}
+.lv-sync { margin: 0; font-size: 13px; color: var(--muted); }
+
+.lv-stats { display: flex; gap: 12px; margin-bottom: 18px; }
+.lv-stat {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.lv-stat b { font-family: var(--font-display); font-size: 30px; color: var(--accent); }
+.lv-stat small { font-weight: 700; color: var(--muted); }
+.lv-stat.ok b { color: var(--green); }
+
+.lv-card {
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  margin-bottom: 14px;
+}
+.lv-card.is-done { opacity: 0.92; }
+
+.lv-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lv-id { font-weight: 800; font-size: 18px; color: var(--espresso); }
+.lv-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.lv-pill.todo { background: #FDE7DD; color: #B8431D; }
+.lv-pill.ok { background: #E4F0E7; color: #2F5A3E; }
+.lv-when { margin-left: auto; font-size: 13px; color: var(--muted); }
+
+.lv-cust {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 12px;
+  font-size: 16px;
+}
+.lv-cust strong { color: var(--espresso); font-size: 18px; }
+.lv-phone { color: var(--accent-dark); font-weight: 800; text-decoration: none; }
+.lv-map { color: var(--blue); font-weight: 800; text-decoration: none; }
+.lv-map::before { content: "◎ "; }
+.lv-note { margin: 6px 0 0; font-size: 14.5px; color: var(--muted); }
+
+.lv-items {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 15.5px;
+}
+.lv-items li { display: flex; justify-content: space-between; gap: 14px; }
+.lv-items b { color: var(--accent-dark); }
+
+.lv-total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-weight: 800;
+  font-size: 17px;
+  color: var(--espresso);
+}
+
+.lv-toggle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: #FBF6EC;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.lv-toggle input {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+.lv-toggle.on {
+  border-color: var(--green);
+  background: #E9F3EC;
+  color: #2F5A3E;
+}
+.lv-toggle.busy { opacity: 0.6; cursor: progress; }
+
+.lv-loading { padding: 30px 0; color: var(--muted); text-align: center; }
+.lv-empty {
+  padding: 56px 24px;
+  text-align: center;
+  background: var(--paper);
+  border: 1px dashed var(--line);
+  border-radius: 20px;
+  color: var(--muted);
+}
+.lv-empty h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--espresso);
+}
+.lv-empty p { margin: 0; }
+
+.lv-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 16px);
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--espresso);
+  color: var(--cream);
+  font-weight: 700;
+  font-size: 15px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  max-width: 88vw;
+  text-align: center;
+  z-index: 40;
+}
+.lv-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 520px) {
+  .lv-header .brand-tag { display: none; }
+  .lv-main { width: 94vw; }
+  .lv-stat b { font-size: 26px; }
+}

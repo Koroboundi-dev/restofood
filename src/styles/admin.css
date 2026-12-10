@@ -126,6 +126,11 @@ a { color: inherit; }
   border: 1px solid rgba(181, 59, 46, 0.25);
   color: var(--red); font-weight: 700;
 }
+.login-hint {
+  margin: 18px 0 0;
+  font-size: 14.5px;
+  color: var(--muted);
+}
 .back-link {
   display: inline-block; margin-top: 26px;
   color: var(--muted); font-weight: 700; text-decoration: none;
@@ -351,6 +356,7 @@ a { color: inherit; }
   font-size: 14px; font-weight: 700; color: var(--green);
 }
 .act-note.muted { color: var(--muted); }
+.act-note.ok { color: var(--green); }
 
 /* ---------- Navigation du tableau de bord ---------- */
 .dash-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
