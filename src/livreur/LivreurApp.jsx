@@ -39,6 +39,8 @@ export default function LivreurApp() {
   const [loading, setLoading] = useState(false);
   const [busy, setBusy] = useState(() => new Set());
   const [lastSync, setLastSync] = useState('');
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState('all');
   const [toastMsg, setToastMsg] = useState('');
   const toastTimer = useRef(null);
   const codeRef = useRef(null);
@@ -227,6 +229,29 @@ export default function LivreurApp() {
   const toDeliver = orders.filter((o) => !o.delivered).length;
   const delivered = orders.length - toDeliver;
 
+  const q = query.trim().toLowerCase();
+  const digits = q.replace(/\D/g, '');
+  const visible = orders.filter((o) => {
+    if (filter === 'todo' && o.delivered) return false;
+    if (filter === 'done' && !o.delivered) return false;
+    if (!q) return true;
+    const hay = [
+      o.id,
+      o.customer?.name,
+      o.customer?.phone,
+      o.customer?.address,
+      o.customer?.notes,
+      ...(o.items || []).map((it) => it.name),
+    ]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase();
+    return (
+      hay.includes(q) ||
+      (digits.length >= 2 && String(o.customer?.phone || '').replace(/\D/g, '').includes(digits))
+    );
+  });
+
   return (
     <>
       <main className="login-view lv-login" hidden={Boolean(token)}>
@@ -306,6 +331,55 @@ export default function LivreurApp() {
             </div>
           </div>
 
+          <div className="lv-tools">
+            <div className="lv-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.6-3.6" />
+              </svg>
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="N° commande, client, téléphone…"
+                aria-label="Rechercher une commande"
+              />
+              {query ? (
+                <button
+                  type="button"
+                  className="lv-search-clear"
+                  onClick={() => setQuery('')}
+                  aria-label="Effacer la recherche"
+                >
+                  ×
+                </button>
+              ) : null}
+            </div>
+            <div className="lv-filters" role="group" aria-label="Filtrer les commandes">
+              <button
+                type="button"
+                className={filter === 'all' ? 'active' : ''}
+                onClick={() => setFilter('all')}
+              >
+                Toutes <span>{orders.length}</span>
+              </button>
+              <button
+                type="button"
+                className={filter === 'todo' ? 'active' : ''}
+                onClick={() => setFilter('todo')}
+              >
+                À livrer <span>{toDeliver}</span>
+              </button>
+              <button
+                type="button"
+                className={filter === 'done' ? 'active' : ''}
+                onClick={() => setFilter('done')}
+              >
+                Livrées <span>{delivered}</span>
+              </button>
+            </div>
+          </div>
+
           {loading ? (
             <p className="lv-loading">Chargement des commandes…</p>
           ) : orders.length === 0 ? (
@@ -313,8 +387,23 @@ export default function LivreurApp() {
               <h2>Aucune commande clôturée</h2>
               <p>Les commandes clôturées par l’équipe apparaîtront ici automatiquement.</p>
             </div>
+          ) : visible.length === 0 ? (
+            <div className="lv-empty">
+              <h2>Aucune commande trouvée</h2>
+              <p>Aucune commande ne correspond à votre recherche.</p>
+              <button
+                type="button"
+                className="lv-reset"
+                onClick={() => {
+                  setQuery('');
+                  setFilter('all');
+                }}
+              >
+                Réinitialiser
+              </button>
+            </div>
           ) : (
-            <section aria-live="polite">{orders.map(card)}</section>
+            <section aria-live="polite">{visible.map(card)}</section>
           )}
         </main>
 
